@@ -4,6 +4,10 @@ interface IOperations
     int ToNumber();
     void ShowInfo();
 }
+interface IReverse
+{
+    string ReverseText();
+}
 class StringLine : ICloneable, IComparable
 {
     protected string text;
@@ -115,6 +119,12 @@ class DecimalString : StringLine, IOperations
 
         throw new Exception("Помилка сортування");
     }
+     public string ReverseText()
+    {
+        char[] symbol = text.ToCharArray();
+        Array.Reverse(symbol);
+        return new string(symbol);
+    }
 }
 
 class Program
@@ -165,6 +175,10 @@ class Program
 
             Console.WriteLine("Перше більше другого? " + a.IsGreater(b));
             Console.WriteLine("Перше менше другого? " + a.IsLess(b));
+            Console.WriteLine("\n reverse");
+            Console.WriteLine(arr[0].ReverseText());
+            Console.WriteLine(arr[2].ReverseText());
+            Console.WriteLine(arr[4].ReverseText());
         }
         catch (Exception ex)
         {
